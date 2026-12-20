@@ -29,8 +29,15 @@ export default function App() {
   const [booted, setBooted] = useState(false);
   useEffect(() => { tryRefresh().finally(() => setBooted(true)); }, []);
   if (!booted) return <div style={{ display: 'grid', placeItems: 'center', minHeight: '100vh' }} className="muted">Loading…</div>;
+  const staticPreview = import.meta.env.VITE_STATIC_PREVIEW === 'true';
   return (
     <>
+      {staticPreview && (
+        <div role="status" style={{ background: '#fef3c7', color: '#1f2937', padding: '0.75rem 1rem', textAlign: 'center', borderBottom: '1px solid #f59e0b' }}>
+          GitHub Pages preview only: backend data, forms, and staff sign-in are unavailable.{' '}
+          <a href="https://adaregeneralhospital.com/" style={{ color: 'inherit', textDecoration: 'underline' }}>Use the live website</a> for real services.
+        </div>
+      )}
       <ScrollTop />
       <Suspense fallback={<div className="wrap" style={{ padding: 60 }}><div className="skeleton" style={{ height: 220 }} /></div>}>
         <Routes>
