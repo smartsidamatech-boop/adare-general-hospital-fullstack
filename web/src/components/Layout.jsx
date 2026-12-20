@@ -163,7 +163,7 @@ export default function Layout() {
               <Link to="/contact">{tr('contact')}</Link>
               <Link to="/privacy">Privacy Policy</Link>
               <Link to="/terms">Terms of Service</Link>
-              <a href="/staff">Staff sign-in</a>
+              <Link to="/staff">Staff sign-in</Link>
             </div>
           </div>
           <div className="base">
