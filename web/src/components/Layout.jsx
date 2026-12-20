@@ -3,7 +3,7 @@ import { Outlet, NavLink, Link, useNavigate, useLocation } from 'react-router-do
 import { get } from '../lib/api.js';
 import { t, getLang, setLang, LANGS } from '../lib/i18n.js';
 import AssistantWidget from './AssistantWidget.jsx';
-import Icon from './Icon.jsx';
+import Icon from './Icon.jsx'; import { publicAssetUrl } from '../lib/publicAssetUrl.js';
 
 export function useT() {
   const [, force] = useState(0);
@@ -97,7 +97,7 @@ export default function Layout() {
       <header className="header">
         <div className="wrap" style={{ position: 'relative' }}>
           <Link to="/" className="brand" aria-label="Adare General Hospital home">
-            <picture><source srcSet="/logo-192.webp" type="image/webp" /><img className="seal" src="/logo-192.png" alt="Adare General Hospital logo" width="46" height="46" /></picture>
+            <picture><source srcSet={publicAssetUrl('/logo-192.webp')} type="image/webp" /><img className="seal" src={publicAssetUrl('/logo-192.png')} alt="Adare General Hospital logo" width="46" height="46" /></picture>
             <span>
               <span className="t1">Adare General Hospital</span><br />
               <span className="t2">Hawassa · Sidama · Ethiopia</span>
@@ -134,7 +134,7 @@ export default function Layout() {
           <div className="cols">
             <div>
               <div className="brand" style={{ marginBottom: 12 }}>
-                <picture><source srcSet="/logo-192.webp" type="image/webp" /><img className="seal" src="/logo-192.png" alt="Adare General Hospital logo" width="46" height="46" /></picture>
+                <picture><source srcSet={publicAssetUrl('/logo-192.webp')} type="image/webp" /><img className="seal" src={publicAssetUrl('/logo-192.png')} alt="Adare General Hospital logo" width="46" height="46" /></picture>
                 <span><span className="t1" style={{ color: '#fff' }}>Adare General Hospital</span><br />
                   <span className="t2" style={{ color: '#8FA5B8' }}>Since 1954 E.C.</span></span>
               </div>
