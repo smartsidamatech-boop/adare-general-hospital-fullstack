@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation, Link } from 'react-router-dom';
 import { tryRefresh, auth } from './lib/api.js';
 import Layout from './components/Layout.jsx';
 import Home from './pages/Home.jsx';
@@ -71,7 +71,7 @@ function NotFound() {
     <div className="wrap" style={{ padding: '80px 20px', textAlign: 'center' }}>
       <h1 style={{ fontSize: 60, color: 'var(--navy)' }}>404</h1>
       <p className="muted">The page you are looking for does not exist.</p>
-      <p style={{ marginTop: 16 }}><a className="btn btn-primary" href="/">Back to home</a></p>
+      <p style={{ marginTop: 16 }}><Link className="btn btn-primary" to="/">Back to home</Link></p>
     </div>
   );
 }
