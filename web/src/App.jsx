@@ -26,10 +26,13 @@ function ScrollTop() {
 }
 
 export default function App() {
-  const [booted, setBooted] = useState(false);
-  useEffect(() => { tryRefresh().finally(() => setBooted(true)); }, []);
-  if (!booted) return <div style={{ display: 'grid', placeItems: 'center', minHeight: '100vh' }} className="muted">Loading…</div>;
   const staticPreview = import.meta.env.VITE_STATIC_PREVIEW === 'true';
+  const [booted, setBooted] = useState(staticPreview);
+  useEffect(() => {
+    if (staticPreview) return;
+    tryRefresh().finally(() => setBooted(true));
+  }, [staticPreview]);
+  if (!booted) return <div style={{ display: 'grid', placeItems: 'center', minHeight: '100vh' }} className="muted">Loading…</div>;
   return (
     <>
       {staticPreview && (
